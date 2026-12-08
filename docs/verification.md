@@ -205,3 +205,29 @@ Service worker 更新至 `ftmc-v2-15`，避免 revert 暫時回到舊快取版�
 - README distance-display rows were aligned with the author's existing disabled RoFT distance flags. Historical stored-slope and migration descriptions now point to current rules. Network JSON, application/runtime behavior, schema, private V1 source, and existing hash baselines were not changed.
 - Inspection also found the pre-existing exact-string service-worker revision replacement mismatch between `server/index.js` and the manually incremented `public/sw.js` version. The offline rules document that cache-version inspection is required; this task did not claim to fix that separate runtime issue.
 - No Docker image build or deployment was performed. This work is a local commit only; no push.
+
+
+## Preview Transfer Repair: RB and SE13 (2026-12-08)
+
+- The owner explicitly authorized synchronized V1/V2 changes to these two preview stations only, overriding the general V1 read-only default for this narrowly scoped task. Release networks and all other stations remain unchanged. The SE13 target typo was clarified to `SAL0 <-> #SE13.4.N` rather than the already-existing SAL connection.
+- V1 local commit `5880148` (FlashTeens) adds exactly seven transfer definitions to `preview/ft_mcsubway.js`. All are bidirectional and retain the existing familiarity formula. No V1 release files or other preview files were edited.
+- V2 appends `e01293` through `e01299` to `public/data/ftmc_preview.json`, copying the corresponding existing transfer settings without renumbering/editing any old edge. Base/reverse seconds are equal:
+
+| Station | Added transfer | Seconds | Existing reference |
+| --- | --- | ---: | --- |
+| RB | RHL6 <-> SAL2 | 15 | SAL2 <-> RHL |
+| RB | RHL6 <-> L1 | 17.5 | L1 <-> RHL |
+| RB | SAL <-> L1 | 17.5 | L1 <-> SAL2 |
+| RB | SAL <-> RHL | 15 | SAL2 <-> RHL |
+| RB | SAL <-> RHL6 | 15 | SAL2 <-> RHL |
+| SE13 | SAL0 <-> Z2:E | 20 | Z2:E <-> SAL |
+| SE13 | SAL0 <-> #SE13.4.N | 15 | #SE13.4.N <-> SAL |
+
+- New transfers use `delayWhenUnfamiliar: true`, zero distance/fare, and the shared formula. No additional unrestricted/westbound Z2 direct transfer was introduced. Existing SAL transfer relations remain intact.
+- Added a V2-owned regression case for exact transfer pairs, inherited seconds, reverse direction, familiarity coefficients, and route usability in both directions. The complete suite with V1 configured passed: 121 tests, 0 skipped, 0 failed, including legacy option-profile/route comparisons. Production build passed.
+- A before/after audit confirmed exactly seven appended V2 edges with every pre-existing V2 field/edge unchanged. Both target warnings disappeared; the complete warning entries for every other station are identical to the pre-task snapshot. The same audit found only the authorized V1 preview source changed among all protected legacy files.
+- A focused production browser check confirmed both target transfer graphs contain eight edges, preserve the required literal route/direction nodes, have no target warning markers/list entries, retain other warnings, and produce no JavaScript errors. Screenshots are ignored artifacts at `test-results/preview-transfers-RB.png` and `preview-transfers-SE13.png`.
+- The SHA-256 baseline was advanced only for the explicitly authorized `preview/ft_mcsubway.js` change in V1 commit `5880148`; all other hash entries remain unchanged. This documents an intentional owner-requested V1 update, not an attempt to conceal an unauthorized write.
+- Both repositories use local commits authored/committed as FlashTeens. No push or deployment was performed.
+
+Post-update strict API/HTML verification and the 65-file legacy audit passed with the one authorized baseline change. Both working-tree scopes were checked; release files remain unchanged.

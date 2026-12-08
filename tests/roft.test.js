@@ -114,3 +114,23 @@ test('RoFT WS retains asymmetric dwell/travel times in both editions and every o
     }
   }
 });
+
+test('Preview RB and SE13 transfers cover the requested services with inherited symmetric timings',()=>{
+  const d=load('ftmc_preview');
+  const additions=[['RB','RHL6','SAL2',15],['RB','RHL6','L1',17.5],['RB','SAL','L1',17.5],['RB','SAL','RHL',15],['RB','SAL','RHL6',15],['SE13','SAL0','Z2:E',20],['SE13','SAL0','#SE13.4.N',15]];
+  for(const [station,a,b,seconds]of additions){
+    const matches=d.edges.filter(e=>e.kind==='transfer'&&e.from===station&&((e.fromLine===a&&e.toLine===b)||(e.fromLine===b&&e.toLine===a)));
+    assert.equal(matches.length,1,`${station}: ${a} / ${b}`);const edge=matches[0];
+    assert.equal(edge.to,station);assert.equal(edge.bidirectional,true);assert.equal(edge.metrics.timeSec,seconds);assert.equal(edge.reverseTimeSec,seconds);assert.equal(edge.delayWhenUnfamiliar,true);
+    for(const coefficient of d.options.transferCoefficients){
+      const expected=seconds*(.2*coefficient+.8)+(5/3)*(coefficient-1);
+      for(const [fromLine,toLine]of [[a,b],[b,a]]){
+        const metric={timeSec:0,distanceKm:0,price:0};
+        const ride=(id,from,to,syntax)=>({id,kind:'ride',from,to,lineId:syntax.split(':')[0],direction:syntax.split(':')[1]||'TEST',bidirectional:false,delayWhenUnfamiliar:false,metrics:metric});
+        const scoped={...d,edges:[ride('test-in','NV',station,fromLine),edge,ride('test-out',station,'FH',toLine)]};
+        const result=findRoute(scoped,'NV','FH',{transferCoef:coefficient});assert.equal(result.success,true,`${station}: ${fromLine} -> ${toLine}`);assert.equal(result.steps[1].edgeId,edge.id);assert.ok(Math.abs(result.metrics.timeSec-expected)<1e-8);
+      }
+    }
+  }
+  assert.equal(d.edges.some(e=>e.kind==='transfer'&&e.from==='SE13'&&[e.fromLine,e.toLine].includes('SAL0')&&[e.fromLine,e.toLine].includes('Z2:W')),false,'Do not invent an unrestricted/westbound direct transfer');
+});

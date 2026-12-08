@@ -47774,6 +47774,118 @@
       "fromLine": "#_DR_DR02",
       "toLine": "DR",
       "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01293",
+      "kind": "transfer",
+      "from": "RB",
+      "to": "RB",
+      "fromLine": "RHL6",
+      "toLine": "SAL2",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 15,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 15,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01294",
+      "kind": "transfer",
+      "from": "RB",
+      "to": "RB",
+      "fromLine": "RHL6",
+      "toLine": "L1",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 17.5,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 17.5,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01295",
+      "kind": "transfer",
+      "from": "RB",
+      "to": "RB",
+      "fromLine": "SAL",
+      "toLine": "L1",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 17.5,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 17.5,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01296",
+      "kind": "transfer",
+      "from": "RB",
+      "to": "RB",
+      "fromLine": "SAL",
+      "toLine": "RHL",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 15,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 15,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01297",
+      "kind": "transfer",
+      "from": "RB",
+      "to": "RB",
+      "fromLine": "SAL",
+      "toLine": "RHL6",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 15,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 15,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01298",
+      "kind": "transfer",
+      "from": "SE13",
+      "to": "SE13",
+      "fromLine": "SAL0",
+      "toLine": "Z2:E",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 20,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 20,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01299",
+      "kind": "transfer",
+      "from": "SE13",
+      "to": "SE13",
+      "fromLine": "SAL0",
+      "toLine": "#SE13.4.N",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 15,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 15,
+      "delayWhenUnfamiliar": true
     }
   ],
   "map": {
