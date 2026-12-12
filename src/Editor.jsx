@@ -17,10 +17,11 @@ import {emptyHistory,recordEdit,replayHistory,validateEditorHistory,recoverEdito
 import DraftField,{DraftContext} from './DraftField.jsx';
 import {stationSymbol,stationDefaultType} from '../shared/station-symbol.js';
 import {directionCodeProblem,editorDirectionProblems,directionLabelTargets,directionLabelSummary,applyDirectionLabels} from '../shared/editor-directions.js';
+import {withBase} from './basePath.js';
 
 function JsonField({label,value,onChange,t,help,docs,lang}){
   const id=useId();
-  return <div className="field-label"><div className="arrival-label-heading"><label htmlFor={id}>{label}</label>{help&&<FieldHelp label={label} t={t}><p>{t(help)}</p>{docs&&<p className="field-help-docs"><a href={`/docs/editor-fields.html#${docs}-${lang}`} target="_blank" rel="noopener noreferrer">{t('fieldHelpDocs')}</a></p>}</FieldHelp>}</div><DraftField id={id} as="textarea" aria-label={label} className="json-field" value={JSON.stringify(value,null,2)} onCommit={text=>onChange(JSON.parse(text))} t={t}/></div>;
+  return <div className="field-label"><div className="arrival-label-heading"><label htmlFor={id}>{label}</label>{help&&<FieldHelp label={label} t={t}><p>{t(help)}</p>{docs&&<p className="field-help-docs"><a href={withBase(`/docs/editor-fields.html#${docs}-${lang}`)} target="_blank" rel="noopener noreferrer">{t('fieldHelpDocs')}</a></p>}</FieldHelp>}</div><DraftField id={id} as="textarea" aria-label={label} className="json-field" value={JSON.stringify(value,null,2)} onCommit={text=>onChange(JSON.parse(text))} t={t}/></div>;
 }
 export default function Editor({data:documentData,setData,lang,t,onPreview,onDownloaded,onDraftChange}){
   const [tab,setTab]=useState('stations'),[selected,setSelected]=useState(null),[notice,setNotice]=useState(''),[filter,setFilter]=useState('');

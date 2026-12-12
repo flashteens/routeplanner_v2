@@ -6,6 +6,7 @@ import NetworkMap from './NetworkMap.jsx';
 import {nameOf,resolveStation,languageKey} from '../shared/network.js';
 import {findRoute} from '../shared/router.js';
 import {duration,routeText} from '../shared/format.js';
+import {withBase} from './basePath.js';
 
 export default function Planner({data,lang,dict,t,localPreview=false}){
   const initial=new URLSearchParams(location.search);
@@ -42,7 +43,7 @@ export default function Planner({data,lang,dict,t,localPreview=false}){
         </li>)}</ol>}
         <div className="result-actions"><button className="primary" onClick={()=>copy(text,'directions')}>{t(copied==='directions'?'copied':'copy')}</button>{!localPreview&&<button onClick={()=>copy(location.href,'link')}>{t(copied==='link'?'copied':'share')}</button>}</div>
         {copied==='failed'&&<p role="status">{t('copyFailed')}</p>}<details className="text-result"><summary>{t('textResult')}</summary><pre>{text}</pre></details>
-        {!localPreview&&<a className="seo-link" href={'/route?'+new URLSearchParams({conf:data.id,from,to,lang,...options})}>{t('seoResult')} ↗</a>}
+        {!localPreview&&<a className="seo-link" href={withBase('/route?')+new URLSearchParams({conf:data.id,from,to,lang,...options})}>{t('seoResult')} ↗</a>}
         {data.ui.enableFare&&data.fares.source&&<p className="fare-note">{t(result.fareBreaks.length?'fareBreakNote':'fareNote')} <a href={data.fares.source} target="_blank" rel="noreferrer">{t('fareSource')} ↗</a></p>}
       </>}
     </section></div><NetworkMap data={data} result={result} lang={lang} t={t} from={from} to={to} activeField={active} onActiveFieldChange={()=>setActive(value=>value==='from'?'to':'from')} onSelect={choose} options={options}/></div>
