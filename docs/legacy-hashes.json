@@ -5593,7 +5593,7 @@
   },
   {
     "file": "preview/config.ftmc.json",
-    "sha256": "e4ff7d07d9e993529f37b3b07ef3f0ce6e5dbfe4e588884eddeb2f2310f886df"
+    "sha256": "0bf4c934d3cb985dfbd36baba43732914c5e6e832e204766b2f7176b3ba0c722"
   },
   {
     "file": "preview/config.newisle.json",
@@ -5621,7 +5621,7 @@
   },
   {
     "file": "preview/ft_mcsubway.js",
-    "sha256": "b3c89c0dc2ea534ac357b01d46a9fbd2baf320e92908cb19d5fd75d02d3a25da"
+    "sha256": "4beeda6f7f5496fbc387e4496a7ced1bffb4e6634d81a7d82d0ff8f3acd3f803"
   },
   {
     "file": "preview/ftstar.ico",

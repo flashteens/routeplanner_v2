@@ -231,3 +231,18 @@ Service worker 更新至 `ftmc-v2-15`，避免 revert 暫時回到舊快取版�
 - Both repositories use local commits authored/committed as FlashTeens. No push or deployment was performed.
 
 Post-update strict API/HTML verification and the 65-file legacy audit passed with the one authorized baseline change. Both working-tree scopes were checked; release files remain unchanged.
+
+
+## Preview Notchland Subway Lines: NV/NVX and NY/NYX (2026-12-26)
+
+- The owner explicitly authorized synchronized V1/V2 preview-only additions for Notchland Subway Vermilion Line (`NV` commuter `#ee8888`, `NVX` express `#f4aaaa`) and Yellow Line (`NY` commuter `#e8ee44`, `NYX` express `#f4ff66`), plus station `NV12` Scatsnow Community (alias `NY12`, coordinates `(-930, 42, 450)`, estimated map position `(-397, 216)`, `symbol: "I-5"`) and interior transfer lobby `#PV.B3F` (Notchland Subway Transfer Lobby). `NV-11` remains omitted while under construction; release networks remain unchanged.
+- Existing station codes updated: `NV` (`+NV-10`), `PV` (`+NV-13`, `+NY-13`), `BX_SP` (`+NY-11`, upgraded to `symbol: "I-8"`). `NV` (`M-7`) and `PV` (`I-8`) symbols and existing station positions remain unchanged; new ride edges keep `points: []` for subsequent manual editor refinement. Preview `updated` metadata advanced to `Dec. 26, 2026` / `2026.12/26`, and `public/data/systems.json` `ftmc_preview.stationCount` updated to `306`.
+- Travel times include 10s departure dwell at every station (`NV`/`NVX`/`NY`/`NYX`) and remain available across all `enableExpressCarts` levels. Transfers at `NV`, `PV`, and `BX_SP` cover both commuter and express services sharing each platform; `NV12` uses platform-specific transfers (`NV:NV_N <-> NY:NY_S` and `NV:NV_S <-> NY:NY_N` at 5s; cross-floor pairs at 17.5s, with `countsAsTransfer: true` on the two same-line cross-floor pairs). All 26 added transfers use `delayWhenUnfamiliar: true` and the shared familiarity formula.
+- V1 local commit `4a0b083` (FlashTeens) updates only `preview/ft_mcsubway.js` and `preview/config.ftmc.json`. `docs/legacy-hashes.json` advances only those two explicitly authorized preview entries; all other 63 protected legacy hashes remain unchanged.
+- Added a V2-owned regression test in `tests/roft.test.js` covering release isolation, line/station metadata, all 12 directional ride timings across every `enableExpressCarts` level, express/commuter routing, `NV12` platform-specific 5s/17.5s transfers, all 26 transfer pairs across familiarity coefficients `1`/`4`/`7`, and zero editor warnings on `NV`/`NV12`/`PV`/`BX_SP`.
+- Verification results (Node.js 22.22.1, Vite 7.3.8, Playwright 1.55.1, Chromium Headless Shell; using existing installed `node_modules`, no `npm ci` or Docker build performed):
+  - Pure V2 `npm test`: 114 passed, 8 optional V1 comparisons skipped, 0 failed.
+  - With V1 configured (`LEGACY_ROOT=../routeplanner_old_copy/htdocs/mcsubwaymap npm test`): 122 passed, 0 skipped, 0 failed, including full V1 edge/route parity across all option profiles.
+  - `npm run build`: production build passed.
+  - `LEGACY_ROOT=../routeplanner_old_copy/htdocs/mcsubwaymap PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 npm run verify -- --require-legacy`: API/CORS/HTML, full browser/mobile/touch/offline/map-rendering/editor/batch/repair suites, and the 65-file legacy SHA-256 audit all passed.
+- Local commits only in both repositories (author/committer `FlashTeens <flashteens.tw@gmail.com>`); no push or deployment was performed.

@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {findRoute,expandEdges} from '../shared/router.js';
-import {validateNetwork} from '../shared/network.js';
+import {validateNetwork,resolveStation} from '../shared/network.js';
+import {stationWarnings} from '../shared/editor-warnings.js';
 import {edgeDefaults,stationDistanceKm} from '../shared/editor-defaults.js';
 import {octilinearPoints,mapPaths,roundedPath} from '../shared/map-geometry.js';
 const load=id=>JSON.parse(fs.readFileSync(new URL(`../public/data/${id}.json`,import.meta.url)));
@@ -133,4 +134,95 @@ test('Preview RB and SE13 transfers cover the requested services with inherited 
     }
   }
   assert.equal(d.edges.some(e=>e.kind==='transfer'&&e.from==='SE13'&&[e.fromLine,e.toLine].includes('SAL0')&&[e.fromLine,e.toLine].includes('Z2:W')),false,'Do not invent an unrestricted/westbound direct transfer');
+});
+
+test('Preview Notchland Subway Vermilion (NV/NVX) and Yellow (NY/NYX) lines, transfers and release isolation',()=>{
+  const release=load('ftmc'),d=load('ftmc_preview');
+  for(const lineId of ['NV','NVX','NY','NYX','#PV.B3F']){
+    assert.equal(release.lines[lineId],undefined,`release must not include ${lineId}`);
+    assert.ok(d.lines[lineId],`preview missing ${lineId}`);
+  }
+  assert.equal(release.stations.NV12,undefined);
+  assert.match(d.lines.NV.names.en,/Vermilion Line/);
+  assert.doesNotMatch(d.lines.NV.names.en,/Red Line/);
+  assert.equal(d.lines.NV.color,'#ee8888');assert.equal(d.lines.NVX.color,'#f4aaaa');
+  assert.equal(d.lines.NY.color,'#e8ee44');assert.equal(d.lines.NYX.color,'#f4ff66');
+  assert.equal(d.lines['#PV.B3F'].interior,true);
+  assert.deepEqual(d.stations.NV12.coordinates,{x:-930,y:42,z:450});
+  assert.equal(d.stations.NV12.symbol,'I-5');
+  assert.deepEqual(d.stations.NV12.codes,['NV-12','NY-12']);
+  assert.equal(resolveStation(d,'NY12'),'NV12');
+  assert.equal(resolveStation(d,'NV-12'),'NV12');
+  assert.equal(resolveStation(d,'NY-12'),'NV12');
+  assert.equal(resolveStation(d,'NV-10'),'NV');
+  assert.equal(resolveStation(d,'NV-13'),'PV');
+  assert.equal(resolveStation(d,'NY-13'),'PV');
+  assert.equal(resolveStation(d,'NY-11'),'BX_SP');
+  assert.equal(d.stations.BX_SP.symbol,'I-8');
+  assert.equal(d.stations.NV.symbol,'M-7');
+  assert.equal(d.stations.PV.symbol,'I-8');
+  assert.equal(d.stations.NV11,undefined,'NV-11 under construction must not be added');
+
+  // Express and commuter travel times (including 10s departure dwell) remain available under every expressLevel
+  const expectedRides=[
+    ['NV','NV12','NV','NV_N',52.5],['NV12','PV','NV','NV_N',30],['PV','NV12','NV','NV_S',27.5],['NV12','NV','NV','NV_S',55],
+    ['NV','PV','NVX','NVX_N',52.5],['PV','NV','NVX','NVX_S',55],
+    ['BX_SP','NV12','NY','NY_N',37.5],['NV12','PV','NY','NY_N',30],['PV','NV12','NY','NY_S',27.5],['NV12','BX_SP','NY','NY_S',40],
+    ['BX_SP','PV','NYX','NYX_N',50],['PV','BX_SP','NYX','NYX_S',52.5]
+  ];
+  for(const enableExpressCarts of d.options.expressLevels){
+    const expanded=expandEdges(d,{horseSpeedClass:'_NEX',enableExpressCarts,transferCoef:1});
+    for(const [from,to,lineId,direction,sec] of expectedRides){
+      const hit=expanded.find(e=>e.kind==='ride'&&e.from===from&&e.to===to&&e.lineId===lineId&&e.direction===direction);
+      assert.ok(hit,`missing ride ${from}->${to} ${lineId}:${direction} at express=${enableExpressCarts}`);
+      assert.equal(hit.timeSec,sec);
+    }
+  }
+
+  // Scatsnow Community (NV12) same-level 5s transfers and cross-floor 17.5s transfers
+  const nvny={...d,edges:d.edges.filter(e=>['NV','NVX','NY','NYX'].includes(e.lineId)||e.from==='NV12')};
+  const nvToSp=findRoute(nvny,'NV','BX_SP',{horseSpeedClass:'_NEX',enableExpressCarts:0,transferCoef:1});
+  assert.equal(nvToSp.success,true);assert.equal(nvToSp.transfers,1);assert.equal(nvToSp.metrics.timeSec,52.5+5+40);
+  assert.deepEqual(nvToSp.steps.map(s=>s.kind==='transfer'?`${s.fromLine}->${s.toLine}`:`${s.from}->${s.to}:${s.lineId}`),['NV->NV12:NV','NV:NV_N->NY:NY_S','NV12->BX_SP:NY']);
+  const spToNv=findRoute(nvny,'BX_SP','NV',{horseSpeedClass:'_NEX',enableExpressCarts:0,transferCoef:1});
+  assert.equal(spToNv.success,true);assert.equal(spToNv.transfers,1);assert.equal(spToNv.metrics.timeSec,37.5+5+55);
+  assert.deepEqual(spToNv.steps.map(s=>s.kind==='transfer'?`${s.fromLine}->${s.toLine}`:`${s.from}->${s.to}:${s.lineId}`),['BX_SP->NV12:NY','NY:NY_N->NV:NV_S','NV12->NV:NV']);
+
+  // Express vs commuter routing on Notchland Subway
+  const nvToPv=findRoute(nvny,'NV','PV',{horseSpeedClass:'_NEX',enableExpressCarts:-1,transferCoef:1});
+  assert.equal(nvToPv.metrics.timeSec,52.5);assert.deepEqual(nvToPv.steps.map(s=>s.lineId),['NVX']);
+  const pvToSp=findRoute(nvny,'PV','BX_SP',{horseSpeedClass:'_NEX',enableExpressCarts:-1,transferCoef:1});
+  assert.equal(pvToSp.metrics.timeSec,52.5);assert.deepEqual(pvToSp.steps.map(s=>s.lineId),['NYX']);
+
+  // Verify all 26 added transfers work in both directions under familiarity coefficients 1/4/7
+  const transfers=[
+    ['NV','L7','NV',15],['NV','L7','NVX',15],['NV','L1X','NV',12.5],['NV','L1X','NVX',12.5],
+    ['NV','L1','NV',10],['NV','L1','NVX',10],['NV','#NV.2F','NV',20],['NV','#NV.2F','NVX',20],
+    ['PV','#PV.B3F','L5',15],['PV','#PV.B3F','B1C',22.5],['PV','#PV.B3F','NV',20],['PV','#PV.B3F','NVX',20],
+    ['PV','#PV.B3F','NY',15],['PV','#PV.B3F','NYX',15],['PV','NV','NY',25],['PV','NV','NYX',25],
+    ['PV','NVX','NY',25],['PV','NVX','NYX',25],['BX_SP','B1','NY',25],['BX_SP','B1','NYX',25],
+    ['NV12','NV:NV_N','NY:NY_S',5],['NV12','NV:NV_S','NY:NY_N',5],['NV12','NV:NV_N','NY:NY_N',17.5],
+    ['NV12','NV:NV_S','NY:NY_S',17.5],['NV12','NV:NV_N','NV:NV_S',17.5,true],['NV12','NY:NY_N','NY:NY_S',17.5,true]
+  ];
+  for(const [station,a,b,seconds,sameLine] of transfers){
+    const matches=d.edges.filter(e=>e.kind==='transfer'&&e.from===station&&((e.fromLine===a&&e.toLine===b)||(e.fromLine===b&&e.toLine===a)));
+    assert.equal(matches.length,1,`${station}: ${a} / ${b}`);const edge=matches[0];
+    assert.equal(edge.bidirectional,true);assert.equal(edge.metrics.timeSec,seconds);assert.equal(edge.reverseTimeSec,seconds);assert.equal(edge.delayWhenUnfamiliar,true);
+    if(sameLine)assert.equal(edge.countsAsTransfer,true);
+    for(const coefficient of d.options.transferCoefficients){
+      const expected=seconds*(.2*coefficient+.8)+(5/3)*(coefficient-1);
+      for(const [fromLine,toLine] of [[a,b],[b,a]]){
+        const metric={timeSec:0,distanceKm:0,price:0};
+        const ride=(id,from,to,syntax)=>({id,kind:'ride',from,to,lineId:syntax.split(':')[0],direction:syntax.split(':')[1]||'TEST',bidirectional:false,delayWhenUnfamiliar:false,metrics:metric});
+        const scoped={...d,edges:[ride('t-in','FH',station,fromLine),edge,ride('t-out',station,'GB',toLine)]};
+        const result=findRoute(scoped,'FH','GB',{transferCoef:coefficient});
+        assert.equal(result.success,true,`${station}: ${fromLine} -> ${toLine}`);
+        assert.equal(result.steps[1].edgeId,edge.id);
+        assert.ok(Math.abs(result.metrics.timeSec-expected)<1e-8);
+        if(sameLine)assert.equal(result.transfers,1);
+      }
+    }
+  }
+  const warned=new Set(stationWarnings(d).map(w=>w.station));
+  for(const st of ['NV','NV12','PV','BX_SP'])assert.equal(warned.has(st),false,`unexpected warning on ${st}`);
 });

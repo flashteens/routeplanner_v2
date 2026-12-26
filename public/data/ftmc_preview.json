@@ -7,8 +7,8 @@
   },
   "preview": true,
   "updated": {
-    "en": "Oct. 10, 2026",
-    "zh": "2026.10/10"
+    "en": "Dec. 26, 2026",
+    "zh": "2026.12/26"
   },
   "ui": {
     "enableDistance": false,
@@ -467,7 +467,9 @@
     "ZY_CIB": "ZY_CIB",
     "ZY_DF": "ZY_DF",
     "ZY_NJT": "ZY_NJT",
-    "ZY_WS": "ZY_WS"
+    "ZY_WS": "ZY_WS",
+    "NV12": "NV12",
+    "NY12": "NV12"
   },
   "lines": {
     "L1": {
@@ -2206,6 +2208,51 @@
       },
       "color": "#bbbbbb",
       "interior": true
+    },
+    "NV": {
+      "id": "NV",
+      "names": {
+        "en": "Notchland Subway Vermilion Line (NV) - Commuter",
+        "zh": "諾基蘭地鐵紅線 (NV) - 普通車"
+      },
+      "color": "#ee8888",
+      "interior": false
+    },
+    "NVX": {
+      "id": "NVX",
+      "names": {
+        "en": "Notchland Subway Vermilion Line (NV) - Express",
+        "zh": "諾基蘭地鐵紅線 (NV) - 直達車"
+      },
+      "color": "#f4aaaa",
+      "interior": false
+    },
+    "NY": {
+      "id": "NY",
+      "names": {
+        "en": "Notchland Subway Yellow Line (NY) - Commuter",
+        "zh": "諾基蘭地鐵黃線 (NY) - 普通車"
+      },
+      "color": "#e8ee44",
+      "interior": false
+    },
+    "NYX": {
+      "id": "NYX",
+      "names": {
+        "en": "Notchland Subway Yellow Line (NY) - Express",
+        "zh": "諾基蘭地鐵黃線 (NY) - 直達車"
+      },
+      "color": "#f4ff66",
+      "interior": false
+    },
+    "#PV.B3F": {
+      "id": "#PV.B3F",
+      "names": {
+        "en": "Notchland Subway Transfer Lobby",
+        "zh": "諾基蘭地鐵轉乘大廳"
+      },
+      "color": "#bbbbbb",
+      "interior": true
     }
   },
   "stations": {
@@ -3510,7 +3557,9 @@
         "Scatsnow Peak",
         "散雪峰"
       ],
-      "codes": [],
+      "codes": [
+        "NY-11"
+      ],
       "coordinates": {
         "x": -1065,
         "y": 84,
@@ -3520,11 +3569,8 @@
         "x": -465,
         "y": 276
       },
-      "labelOffset": {
-        "x": 12,
-        "y": -12
-      },
-      "detailsHtml": "<h3>Scatsnow Peak Station (BingXuan)</h3>\n<p align='left'>\n{{floorGuide}}\n<table class='desc_FloorGuideTable'>\n<tr><td>2</td><td colspan='2'>Hallway / Exits 1-2</td></tr>\n<tr><td>G</td><td>Line B1 (E)</td><td>Line B1 (W)</td></tr>\n</table>\n</p>"
+      "detailsHtml": "<h3>Scatsnow Peak Station (BingXuan)</h3>\n<p align='left'>\n{{floorGuide}}\n<table class='desc_FloorGuideTable'>\n<tr><td>2</td><td colspan='2'>Hallway / Exits 1-2</td></tr>\n<tr><td>G</td><td>Line B1 (E)</td><td>Line B1 (W)</td></tr>\n</table>\n</p>",
+      "symbol": "I-8"
     },
     "BX_ST": {
       "id": "BX_ST",
@@ -7109,7 +7155,8 @@
       "codes": [
         "1-01",
         "7-06",
-        "X1-01"
+        "X1-01",
+        "NV-10"
       ],
       "coordinates": {
         "x": -620,
@@ -7768,7 +7815,9 @@
         "紫珀新村"
       ],
       "codes": [
-        "5-03"
+        "5-03",
+        "NV-13",
+        "NY-13"
       ],
       "coordinates": {
         "x": -967,
@@ -10873,6 +10922,33 @@
         "y": -1476
       },
       "symbol": "L-5"
+    },
+    "NV12": {
+      "id": "NV12",
+      "names": {
+        "en": "Scatsnow Community",
+        "zh": "散雪社區"
+      },
+      "aliases": [
+        "NV12",
+        "NY12",
+        "Scatsnow Community",
+        "散雪社區"
+      ],
+      "codes": [
+        "NV-12",
+        "NY-12"
+      ],
+      "coordinates": {
+        "x": -930,
+        "y": 42,
+        "z": 450
+      },
+      "position": {
+        "x": -397,
+        "y": 216
+      },
+      "symbol": "I-5"
     }
   },
   "edges": [
@@ -47886,6 +47962,637 @@
       },
       "reverseTimeSec": 15,
       "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01300",
+      "kind": "ride",
+      "from": "NV",
+      "to": "NV12",
+      "lineId": "NV",
+      "direction": "NV_N",
+      "directionLabel": {
+        "en": "Purpur V. (Plat. 1)",
+        "zh": "往紫珀新村 (第1月台)"
+      },
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 52.5,
+        "distanceKm": 0.338,
+        "price": 0
+      },
+      "reverseTimeSec": 55,
+      "reverseDirection": "NV_S",
+      "reverseDirectionLabel": {
+        "en": "Notchland V. (Plat. 3)",
+        "zh": "往諾基蘭村 (第3月台)"
+      },
+      "points": [],
+      "delayWhenUnfamiliar": false
+    },
+    {
+      "id": "e01301",
+      "kind": "ride",
+      "from": "NV12",
+      "to": "PV",
+      "lineId": "NV",
+      "direction": "NV_N",
+      "directionLabel": {
+        "en": "Purpur V. (Plat. 1)",
+        "zh": "往紫珀新村 (第1月台)"
+      },
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 30,
+        "distanceKm": 0.156,
+        "price": 0
+      },
+      "reverseTimeSec": 27.5,
+      "reverseDirection": "NV_S",
+      "reverseDirectionLabel": {
+        "en": "Notchland V. (Plat. 2)",
+        "zh": "往諾基蘭村 (第2月台)"
+      },
+      "points": [
+        {
+          "x": -397,
+          "y": 175
+        }
+      ],
+      "delayWhenUnfamiliar": false
+    },
+    {
+      "id": "e01302",
+      "kind": "ride",
+      "from": "NV",
+      "to": "PV",
+      "lineId": "NVX",
+      "direction": "NVX_N",
+      "directionLabel": {
+        "en": "Purpur V. (Plat. 1)",
+        "zh": "往紫珀新村 (第1月台)"
+      },
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 52.5,
+        "distanceKm": 0.446,
+        "price": 0
+      },
+      "reverseTimeSec": 55,
+      "reverseDirection": "NVX_S",
+      "reverseDirectionLabel": {
+        "en": "Notchland V. (Plat. 2)",
+        "zh": "往諾基蘭村 (第2月台)"
+      },
+      "points": [
+        {
+          "x": -382,
+          "y": 210
+        },
+        {
+          "x": -397,
+          "y": 210
+        },
+        {
+          "x": -398,
+          "y": 175
+        },
+        {
+          "x": -416,
+          "y": 147
+        }
+      ],
+      "delayWhenUnfamiliar": false
+    },
+    {
+      "id": "e01303",
+      "kind": "ride",
+      "from": "BX_SP",
+      "to": "NV12",
+      "lineId": "NY",
+      "direction": "NY_N",
+      "directionLabel": {
+        "en": "Purpur V. (Plat. 1)",
+        "zh": "往紫珀新村 (第1月台)"
+      },
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 37.5,
+        "distanceKm": 0.185,
+        "price": 0
+      },
+      "reverseTimeSec": 40,
+      "reverseDirection": "NY_S",
+      "reverseDirectionLabel": {
+        "en": "Scatsnow Peak (Plat. 2)",
+        "zh": "往散雪峰 (第2月台)"
+      },
+      "points": [
+        {
+          "x": -459,
+          "y": 251
+        },
+        {
+          "x": -436,
+          "y": 251
+        },
+        {
+          "x": -398,
+          "y": 240
+        }
+      ],
+      "delayWhenUnfamiliar": false
+    },
+    {
+      "id": "e01304",
+      "kind": "ride",
+      "from": "NV12",
+      "to": "PV",
+      "lineId": "NY",
+      "direction": "NY_N",
+      "directionLabel": {
+        "en": "Purpur V. (Plat. 4)",
+        "zh": "往紫珀新村 (第4月台)"
+      },
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 30,
+        "distanceKm": 0.156,
+        "price": 0
+      },
+      "reverseTimeSec": 27.5,
+      "reverseDirection": "NY_S",
+      "reverseDirectionLabel": {
+        "en": "Scatsnow Peak (Plat. 4)",
+        "zh": "往散雪峰 (第4月台)"
+      },
+      "points": [
+        {
+          "x": -397,
+          "y": 175
+        }
+      ],
+      "delayWhenUnfamiliar": false
+    },
+    {
+      "id": "e01305",
+      "kind": "ride",
+      "from": "BX_SP",
+      "to": "PV",
+      "lineId": "NYX",
+      "direction": "NYX_N",
+      "directionLabel": {
+        "en": "Purpur V. (Plat. 1)",
+        "zh": "往紫珀新村 (第1月台)"
+      },
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 50,
+        "distanceKm": 0.288,
+        "price": 0
+      },
+      "reverseTimeSec": 52.5,
+      "reverseDirection": "NYX_S",
+      "reverseDirectionLabel": {
+        "en": "Scatsnow Peak (Plat. 4)",
+        "zh": "往散雪峰 (第4月台)"
+      },
+      "points": [
+        {
+          "x": -459,
+          "y": 250
+        },
+        {
+          "x": -408,
+          "y": 243
+        },
+        {
+          "x": -408,
+          "y": 203
+        },
+        {
+          "x": -418,
+          "y": 157
+        }
+      ],
+      "delayWhenUnfamiliar": false
+    },
+    {
+      "id": "e01306",
+      "kind": "transfer",
+      "from": "NV",
+      "to": "NV",
+      "fromLine": "L7",
+      "toLine": "NV",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 15,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 15,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01307",
+      "kind": "transfer",
+      "from": "NV",
+      "to": "NV",
+      "fromLine": "L7",
+      "toLine": "NVX",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 15,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 15,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01308",
+      "kind": "transfer",
+      "from": "NV",
+      "to": "NV",
+      "fromLine": "L1X",
+      "toLine": "NV",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 12.5,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 12.5,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01309",
+      "kind": "transfer",
+      "from": "NV",
+      "to": "NV",
+      "fromLine": "L1X",
+      "toLine": "NVX",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 12.5,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 12.5,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01310",
+      "kind": "transfer",
+      "from": "NV",
+      "to": "NV",
+      "fromLine": "L1",
+      "toLine": "NV",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 10,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 10,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01311",
+      "kind": "transfer",
+      "from": "NV",
+      "to": "NV",
+      "fromLine": "L1",
+      "toLine": "NVX",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 10,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 10,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01312",
+      "kind": "transfer",
+      "from": "NV",
+      "to": "NV",
+      "fromLine": "#NV.2F",
+      "toLine": "NV",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 20,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 20,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01313",
+      "kind": "transfer",
+      "from": "NV",
+      "to": "NV",
+      "fromLine": "#NV.2F",
+      "toLine": "NVX",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 20,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 20,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01314",
+      "kind": "transfer",
+      "from": "PV",
+      "to": "PV",
+      "fromLine": "#PV.B3F",
+      "toLine": "L5",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 15,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 15,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01315",
+      "kind": "transfer",
+      "from": "PV",
+      "to": "PV",
+      "fromLine": "#PV.B3F",
+      "toLine": "B1C",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 22.5,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 22.5,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01316",
+      "kind": "transfer",
+      "from": "PV",
+      "to": "PV",
+      "fromLine": "#PV.B3F",
+      "toLine": "NV",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 20,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 20,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01317",
+      "kind": "transfer",
+      "from": "PV",
+      "to": "PV",
+      "fromLine": "#PV.B3F",
+      "toLine": "NVX",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 20,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 20,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01318",
+      "kind": "transfer",
+      "from": "PV",
+      "to": "PV",
+      "fromLine": "#PV.B3F",
+      "toLine": "NY",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 15,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 15,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01319",
+      "kind": "transfer",
+      "from": "PV",
+      "to": "PV",
+      "fromLine": "#PV.B3F",
+      "toLine": "NYX",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 15,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 15,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01320",
+      "kind": "transfer",
+      "from": "PV",
+      "to": "PV",
+      "fromLine": "NV",
+      "toLine": "NY",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 25,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 25,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01321",
+      "kind": "transfer",
+      "from": "PV",
+      "to": "PV",
+      "fromLine": "NV",
+      "toLine": "NYX",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 25,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 25,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01322",
+      "kind": "transfer",
+      "from": "PV",
+      "to": "PV",
+      "fromLine": "NVX",
+      "toLine": "NY",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 25,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 25,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01323",
+      "kind": "transfer",
+      "from": "PV",
+      "to": "PV",
+      "fromLine": "NVX",
+      "toLine": "NYX",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 25,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 25,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01324",
+      "kind": "transfer",
+      "from": "BX_SP",
+      "to": "BX_SP",
+      "fromLine": "B1",
+      "toLine": "NY",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 25,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 25,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01325",
+      "kind": "transfer",
+      "from": "BX_SP",
+      "to": "BX_SP",
+      "fromLine": "B1",
+      "toLine": "NYX",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 25,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 25,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01326",
+      "kind": "transfer",
+      "from": "NV12",
+      "to": "NV12",
+      "fromLine": "NV:NV_N",
+      "toLine": "NY:NY_S",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 5,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 5,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01327",
+      "kind": "transfer",
+      "from": "NV12",
+      "to": "NV12",
+      "fromLine": "NV:NV_S",
+      "toLine": "NY:NY_N",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 5,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 5,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01328",
+      "kind": "transfer",
+      "from": "NV12",
+      "to": "NV12",
+      "fromLine": "NV:NV_N",
+      "toLine": "NY:NY_N",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 17.5,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 17.5,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01329",
+      "kind": "transfer",
+      "from": "NV12",
+      "to": "NV12",
+      "fromLine": "NV:NV_S",
+      "toLine": "NY:NY_S",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 17.5,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 17.5,
+      "delayWhenUnfamiliar": true
+    },
+    {
+      "id": "e01330",
+      "kind": "transfer",
+      "from": "NV12",
+      "to": "NV12",
+      "fromLine": "NV:NV_N",
+      "toLine": "NV:NV_S",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 17.5,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 17.5,
+      "delayWhenUnfamiliar": true,
+      "countsAsTransfer": true
+    },
+    {
+      "id": "e01331",
+      "kind": "transfer",
+      "from": "NV12",
+      "to": "NV12",
+      "fromLine": "NY:NY_N",
+      "toLine": "NY:NY_S",
+      "bidirectional": true,
+      "metrics": {
+        "timeSec": 17.5,
+        "distanceKm": 0,
+        "price": 0
+      },
+      "reverseTimeSec": 17.5,
+      "delayWhenUnfamiliar": true,
+      "countsAsTransfer": true
     }
   ],
   "map": {
